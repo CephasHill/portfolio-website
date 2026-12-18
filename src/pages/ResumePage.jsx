@@ -2,14 +2,20 @@ import PageShell from '../components/PageShell'
 import { siteLinks } from '../data/siteLinks'
 
 export default function ResumePage() {
+  const pdfResumeUrl = siteLinks.resumeUrl && /\.pdf(?:$|[?#])/i.test(siteLinks.resumeUrl) ? siteLinks.resumeUrl : null
+
   return (
-    <PageShell eyebrow="04 / Credentials" title="Resume">
+    <PageShell eyebrow="02 / Resume" title="Resume">
       <section className="section page-content">
         <div className="resume-intro">
           <div>
             <p className="section-number">PETER HILL</p>
             <h2>Technical Artist / Programmer</h2>
             <p className="resume-summary">Computer Science: Animation and Games student specializing in production pipeline tools, media workflow automation, and computer graphics programming. Experienced in Python, C++, and industry DCCs to streamline artist workflows, automate render and review pipelines, and solve complex technical challenges.</p>
+            <div className="resume-intro-actions">
+              <button className="resume-print-button" type="button" onClick={() => window.print()}>Print / Save PDF</button>
+              {pdfResumeUrl && <a className="resume-pdf-link" href={pdfResumeUrl} target="_blank" rel="noreferrer">Download PDF ↗</a>}
+            </div>
           </div>
           <div className="resume-contact">
             <a className="text-link" href={`mailto:${siteLinks.contactEmail}`}>{siteLinks.contactEmail}</a>
@@ -76,9 +82,9 @@ export default function ResumePage() {
               <p className="section-number">TECHNICAL SKILLS</p>
               <h2 id="skills-heading">Toolkit</h2>
               <dl className="resume-skills">
-                <div><dt>Programming &amp; data</dt><dd>Python, C++, C, Java, Kotlin, JavaScript, SQL, HTML/CSS, VBA, Bash/Linux, Git</dd></div>
-                <div><dt>Web &amp; frameworks</dt><dd>React, Vite, REST APIs, MySQL, JUnit, AWS EC2, Jetpack Compose, Android SDK</dd></div>
-                <div><dt>Pipeline &amp; VFX</dt><dd>Houdini, Nuke, Maya, Blender, Unreal Engine 5, Deadline, Substance Painter, Premiere Pro, After Effects</dd></div>
+                <div><dt>Programming &amp; data</dt><dd><ul className="resume-skill-chips">{'Python, C++, C, Java, Kotlin, JavaScript, SQL, HTML/CSS, VBA, Bash/Linux, Git'.split(', ').map((skill) => <li key={skill}>{skill}</li>)}</ul></dd></div>
+                <div><dt>Web &amp; frameworks</dt><dd><ul className="resume-skill-chips">{'React, Vite, REST APIs, MySQL, JUnit, AWS EC2, Jetpack Compose, Android SDK'.split(', ').map((skill) => <li key={skill}>{skill}</li>)}</ul></dd></div>
+                <div><dt>Pipeline &amp; VFX</dt><dd><ul className="resume-skill-chips">{'Houdini, Nuke, Maya, Blender, Unreal Engine 5, Deadline, Substance Painter, Premiere Pro, After Effects'.split(', ').map((skill) => <li key={skill}>{skill}</li>)}</ul></dd></div>
               </dl>
             </section>
 

@@ -6,7 +6,7 @@ export default {
   category: 'VFX / Compositing',
   role: 'VFX / Lookdev / Compositing Artist',
   thumbnail: {
-    src: '/projects/porsche-911-turbo-s-vfx/thumbnail.png',
+    src: '/projects/porsche-911-turbo-s-vfx/thumbnail.webp',
     alt: 'Porsche 911 Turbo S VFX project thumbnail.',
   },
   description:

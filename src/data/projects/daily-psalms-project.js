@@ -6,7 +6,7 @@ export default {
   category: 'Native Android Application',
   role: 'Developer / Product Designer',
   thumbnail: {
-    src: '/projects/daily-psalms/FeatureGraphic.png',
+    src: '/projects/daily-psalms/FeatureGraphic.webp',
     alt: 'Daily Psalms app feature graphic.',
   },
   description:
@@ -22,13 +22,13 @@ export default {
   media: [
     {
       type: 'image',
-      src: '/projects/daily-psalms/Showcase1.png',
+      src: '/projects/daily-psalms/Showcase1.webp',
       alt: 'Daily Psalms reading plan and streak progress.',
       caption: 'Daily reading plan and streak progress.',
     },
     {
       type: 'image',
-      src: '/projects/daily-psalms/Showcase2.png',
+      src: '/projects/daily-psalms/Showcase2.webp',
       alt: 'Daily Psalms distraction-free offline reading view.',
       caption: 'Distraction-free offline reading.',
     },
