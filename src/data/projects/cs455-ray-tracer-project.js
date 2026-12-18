@@ -56,5 +56,5 @@ export default {
     },
   ],
   published: true,
-  featured: false,
+  featured: true,
 }

@@ -22,7 +22,7 @@ function App() {
   if (pathname === '/resume') return <ResumePage />
   if (pathname === '/about') return <AboutPage />
 
-  return <HomePage projects={featuredProjects.slice(0, 1)} />
+  return <HomePage projects={featuredProjects} />
 }
 
 export default App

@@ -39,5 +39,5 @@ export default {
     },
   ],
   published: true,
-  featured: true,
+  featured: false,
 }
