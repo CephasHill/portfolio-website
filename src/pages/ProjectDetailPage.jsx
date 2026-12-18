@@ -1,4 +1,4 @@
-import { SiteHeader } from '../components/PageShell'
+import { SiteFooter, SiteHeader } from '../components/PageShell'
 
 export default function ProjectDetailPage({ project }) {
   if (!project) {
@@ -11,6 +11,7 @@ export default function ProjectDetailPage({ project }) {
           <p>This project is missing or unpublished. Make sure published is true in the project data.</p>
           <a className="text-link" href="/">Back to home</a>
         </main>
+        <SiteFooter />
       </>
     )
   }
@@ -73,6 +74,7 @@ export default function ProjectDetailPage({ project }) {
         </ul>
       </section>
       </main>
+      <SiteFooter />
     </>
   )
 }

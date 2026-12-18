@@ -1,22 +1,13 @@
 import ProjectCard from '../components/ProjectCard'
-import { HeaderLink, SocialLinks } from '../components/PageShell'
+import { HeaderLink, SiteFooter, SiteHeader, SocialLinks } from '../components/PageShell'
 import { siteLinks } from '../data/siteLinks'
 
 export default function HomePage({ projects }) {
   return (
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
-      <header className="site-header">
-        <div className="header-bar">
-          <a className="brand-mark" href="/" aria-label="Peter Hill home">PH<span>.</span></a>
-          <nav aria-label="Primary" className="site-nav">
-            <a href="/">Home</a>
-            <a href="/demo-reel">Demo reel</a>
-            <HeaderLink href={siteLinks.resumeUrl || '/resume'} label="Resume" />
-            <a href="/portfolio">Portfolio</a>
-            <a href="/about">About</a>
-          </nav>
-        </div>
+      <SiteHeader />
+      <header className="home-hero">
         <div className="hero-copy">
           <p className="eyebrow">VFX / Animation Technical Director</p>
           <h1>Peter Hill</h1>
@@ -48,6 +39,7 @@ export default function HomePage({ projects }) {
           />
         </section>
       </main>
+      <SiteFooter />
     </>
   )
 }
