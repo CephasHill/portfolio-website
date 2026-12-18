@@ -3,7 +3,7 @@ import { siteLinks } from '../data/siteLinks'
 import { projects } from '../data/projects'
 
 const shots = [
-  { timecode: '0:02', title: 'Porsche 911 Live-Action Integration', description: 'Photorealistic CGI Porsche 911 integration into live-action footage, including CG breakdown. On-set VFX supervision and planning, HDRI capture, 3D camera tracking in Syntheyes, accurate CG lighting and reflections in Houdini, custom procedural UVs and material replacements, and final composite in Nuke.', projectSlug: 'porsche-911-turbo-s-vfx' },
+  { timecode: '0:02', title: 'Porsche 911 Live-Action Integration', description: 'Photorealistic CGI Porsche 911 integration into live-action footage, including CG breakdown. On-set VFX supervision and planning, HDRI capture, 3D camera tracking in SynthEyes, accurate CG lighting and reflections in Houdini, custom procedural UVs and material replacements, and final composite in Nuke.', projectSlug: 'porsche-911-turbo-s-vfx' },
   { timecode: '0:18', title: 'Crucifixion Still Life & Crown of Thorns Turntable', description: 'Photorealistic scene featuring historically accurate items from the crucifixion, alongside a hero asset look-dev breakdown. Modeled in Maya, textured in Substance Painter.', projectSlug: 'crucifixion-still-life' },
   { timecode: '0:24', title: 'Honey Business Short Film', description: 'FX work for BYU Animation’s 2026 Capstone “Honey Business.” Procedural dust system triggered by geometry friction and impact. Vellum-simulated grass interaction with character.' },
   { timecode: '0:29', title: 'What It Takes (Documentary)', description: 'Object removal, clean plating, and 2D tracking to remove distracting background elements from the shot.', projectSlug: 'what-it-takes-documentary', documentaryUrl: 'https://youtu.be/KLi2Bwu0KHQ' },
@@ -20,12 +20,8 @@ export default function DemoReelPage() {
       <section className="section page-content">
         <div className="reel-cinema">
           <div className="reel-cinema-header">
-          <div>
-            <p className="section-number">VFX GENERALIST REEL</p>
-            <h2>VFX Generalist Reel</h2>
-          </div>
+            <h2>VFX Generalist Reel <span aria-hidden="true">·</span> June 2026</h2>
             <div className="reel-cinema-meta">
-              <span>June 2026</span>
               <a className="text-link" href={siteLinks.reelUrl} target="_blank" rel="noreferrer">Watch on YouTube ↗</a>
             </div>
           </div>
@@ -52,7 +48,7 @@ export default function DemoReelPage() {
                     <h3>{shot.title}</h3>
                     <p>{shot.description}</p>
                     {shot.documentaryUrl && <a className="reel-documentary-link" href={shot.documentaryUrl} target="_blank" rel="noreferrer">Full documentary ↗</a>}
-                    {hasPublishedProject && <a className="reel-project-link" href={`/projects/${shot.projectSlug}`}>View project ↗</a>}
+                    {hasPublishedProject && <a className="reel-project-link" href={`/projects/${shot.projectSlug}`}>View project →</a>}
                   </div>
                 </li>
               )

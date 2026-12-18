@@ -41,7 +41,7 @@ function StillImage({ item, imageIndex, onInspect, hero = false }) {
       aria-label={`Inspect image: ${item.caption || item.alt}`}
     >
       <img src={item.src} alt={item.alt} loading={hero ? 'eager' : 'lazy'} />
-      <span className="project-still-inspect">Inspect <span aria-hidden="true">↗</span></span>
+      <span className="project-still-inspect">Inspect <span aria-hidden="true">→</span></span>
     </button>
   )
 }

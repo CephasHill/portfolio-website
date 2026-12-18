@@ -13,7 +13,8 @@ function App() {
 
   if (pathname.startsWith('/projects/')) {
     const slug = decodeURIComponent(pathname.replace('/projects/', ''))
-    const project = publishedProjects.find((item) => item.slug === slug)
+    const resolvedSlug = slug === 'daily-psalms' ? 'daily-psalms-app' : slug
+    const project = publishedProjects.find((item) => item.slug === resolvedSlug)
     return <ProjectDetailPage project={project} />
   }
 

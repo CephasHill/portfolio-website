@@ -9,7 +9,7 @@ export default function ProjectCard({ project }) {
         {project.thumbnail ? (
           <div className="project-preview">
             <img src={project.thumbnail.src} alt={project.thumbnail.alt} loading="lazy" />
-            <span className="project-preview-label">View project <span aria-hidden="true">↗</span></span>
+            <span className="project-preview-label">View project <span aria-hidden="true">→</span></span>
           </div>
         ) : (
           <div className="project-preview project-preview-empty">

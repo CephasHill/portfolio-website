@@ -62,11 +62,11 @@ export default function ResumePage() {
                   <p>Developing a responsive reading application in React and Vite deployed on AWS EC2 with HTTPS, React Router, state management, and custom USJ/web parsers.</p>
                 </article>
                 <article>
-                  <div className="resume-entry-heading"><h3>Daily Psalms App <span>/ Android application</span></h3><p>07/2026 – Present</p></div>
+                  <div className="resume-entry-heading"><h3><a className="text-link" href="/projects/daily-psalms">Daily Psalms App</a> <span>/ Android application</span></h3><p>07/2026 – Present</p></div>
                   <p>Architected an offline Kotlin and Jetpack Compose app with Python scraping scripts and a local JSON datastore for fast text and lexicon retrieval.</p>
                 </article>
                 <article>
-                  <div className="resume-entry-heading"><h3>Maya Python Train Generator</h3><p>01/2025 – 02/2025</p></div>
+                  <div className="resume-entry-heading"><h3><a className="text-link" href="/projects/maya-python-train-generator">Maya Python Train Generator</a></h3><p>01/2025 – 02/2025</p></div>
                   <p>Engineered a Maya Python tool with a custom UI and parameter controls to procedurally generate customizable 3D train assets.</p>
                 </article>
                 <article>
@@ -98,8 +98,8 @@ export default function ResumePage() {
         </div>
 
         <div className="resume-footer">
-          <a className="text-link" href="/portfolio">Explore selected work <span aria-hidden="true">↗</span></a>
-          <a className="text-link" href="/about">Learn more about Peter <span aria-hidden="true">↗</span></a>
+          <a className="text-link" href="/portfolio">Explore selected work <span aria-hidden="true">→</span></a>
+          <a className="text-link" href="/about">Learn more about Peter <span aria-hidden="true">→</span></a>
         </div>
       </section>
     </PageShell>

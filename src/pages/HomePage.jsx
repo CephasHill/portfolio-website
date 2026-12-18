@@ -16,8 +16,8 @@ export default function HomePage({ projects }) {
             <p className="hero-intro">I build artist-friendly tools and production workflows that connect code, images, and real-time worlds.</p>
             <p className="hero-toolkit">Houdini <span>·</span> Nuke <span>·</span> Python <span>·</span> C++ <span>·</span> Unreal</p>
             <div className="hero-actions">
-              <a className="hero-button hero-button-primary" href="/demo-reel">Watch Demo Reel <span aria-hidden="true">↗</span></a>
-              <a className="hero-button hero-button-secondary" href="/portfolio">Explore Portfolio <span aria-hidden="true">↗</span></a>
+              <a className="hero-button hero-button-primary" href="/demo-reel">Watch Demo Reel <span aria-hidden="true">→</span></a>
+              <a className="hero-button hero-button-secondary" href="/portfolio">Explore Portfolio <span aria-hidden="true">→</span></a>
             </div>
             <SocialLinks />
           </div>
