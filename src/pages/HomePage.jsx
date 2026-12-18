@@ -1,4 +1,5 @@
 import ProjectCard from '../components/ProjectCard'
+import HeroNodeGraph from '../components/HeroNodeGraph'
 import { HeaderLink, SiteFooter, SiteHeader, SocialLinks } from '../components/PageShell'
 import { siteLinks } from '../data/siteLinks'
 
@@ -7,17 +8,22 @@ export default function HomePage({ projects }) {
     <>
       <a className="skip-link" href="#main-content">Skip to main content</a>
       <SiteHeader />
-      <header className="home-hero">
-        <div className="hero-copy">
-          <p className="eyebrow">VFX / Animation Technical Director</p>
-          <h1>Peter Hill</h1>
-          <p className="hero-intro">I build practical workflows, artist-friendly tools, and visual experiences for animation and VFX productions.</p>
-          <SocialLinks />
+      <section className="home-hero" aria-labelledby="home-heading">
+        <div className="home-hero-grid">
+          <div className="hero-copy">
+            <p className="eyebrow">VFX / Animation Technical Director</p>
+            <h1 id="home-heading">Peter Hill</h1>
+            <p className="hero-intro">I build artist-friendly tools and production workflows that connect code, images, and real-time worlds.</p>
+            <p className="hero-toolkit">Houdini <span>·</span> Nuke <span>·</span> Python <span>·</span> C++ <span>·</span> Unreal</p>
+            <div className="hero-actions">
+              <a className="hero-button hero-button-primary" href="/demo-reel">Watch Demo Reel <span aria-hidden="true">↗</span></a>
+              <a className="hero-button hero-button-secondary" href="/portfolio">Explore Portfolio <span aria-hidden="true">↗</span></a>
+            </div>
+            <SocialLinks />
+          </div>
+          <HeroNodeGraph />
         </div>
-        <div className="hero-nav">
-          <span className="scroll-cue">Scroll to explore <span aria-hidden="true">↓</span></span>
-        </div>
-      </header>
+      </section>
       <main id="main-content">
         <section aria-labelledby="featured-heading" className="section">
           <div className="section-heading section-heading-row">

@@ -5,7 +5,10 @@ import PageShell from '../components/PageShell'
 const projectTypes = ['All', 'VFX / TD', 'Game Programming', 'Training Videos', '2D Animation', 'Software']
 
 export default function PortfolioPage({ projects }) {
-  const [activeType, setActiveType] = useState('All')
+  const [activeType, setActiveType] = useState(() => {
+    const requestedType = new URLSearchParams(window.location.search).get('discipline')
+    return projectTypes.includes(requestedType) ? requestedType : 'All'
+  })
   const visibleProjects = activeType === 'All' ? projects : projects.filter((project) => project.type === activeType)
 
   return (
