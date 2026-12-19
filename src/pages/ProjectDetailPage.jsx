@@ -10,16 +10,16 @@ function renderDescription(paragraph) {
   return <><strong className="project-description-label">{labeledParagraph[1]}</strong> {labeledParagraph[2]}</>
 }
 
-function groupRemainingMedia(mediaItems) {
+function groupRemainingMedia(mediaItems, startIndex = 0) {
   const groups = []
   let index = 0
 
   while (index < mediaItems.length) {
-    const mediaIndex = index + 1
+    const mediaIndex = index + startIndex
     if (mediaItems[index].type === 'image') {
       const stills = []
       while (index < mediaItems.length && mediaItems[index].type === 'image') {
-        stills.push({ item: mediaItems[index], mediaIndex: index + 1 })
+        stills.push({ item: mediaItems[index], mediaIndex: index + startIndex })
         index += 1
       }
       groups.push({ type: 'stills', items: stills })
@@ -67,6 +67,77 @@ function MediaContent({ item }) {
   )
 }
 
+function PipelineCodeViewer({ snippets }) {
+  const [activeIndex, setActiveIndex] = useState(0)
+  const [isExpanded, setIsExpanded] = useState(false)
+  const [copyStatus, setCopyStatus] = useState('Copy')
+  const activeSnippet = snippets[activeIndex]
+
+  async function copyCode() {
+    try {
+      await navigator.clipboard.writeText(activeSnippet.code)
+      setCopyStatus('Copied')
+      window.setTimeout(() => setCopyStatus('Copy'), 1600)
+    } catch {
+      setCopyStatus('Copy unavailable')
+      window.setTimeout(() => setCopyStatus('Copy'), 1600)
+    }
+  }
+
+  function selectSnippet(index) {
+    setActiveIndex(index)
+    setIsExpanded(false)
+    setCopyStatus('Copy')
+  }
+
+  return (
+    <section className="pipeline-code-section" aria-labelledby="pipeline-code-heading">
+      <div className="pipeline-code-heading">
+        <div>
+          <p className="section-number">PIPELINE AUTOMATION / SCRIPTS</p>
+          <h2 id="pipeline-code-heading">Automation</h2>
+        </div>
+      </div>
+      <div className="pipeline-code-panel">
+        <div className="pipeline-code-tabs" role="tablist" aria-label="Automation scripts">
+          {snippets.map((snippet, index) => (
+            <button
+              key={snippet.filename}
+              id={`snippet-tab-${index}`}
+              className={index === activeIndex ? 'is-active' : ''}
+              type="button"
+              role="tab"
+              aria-selected={index === activeIndex}
+              aria-controls="pipeline-code-content"
+              onClick={() => selectSnippet(index)}
+            >
+              {snippet.filename}
+            </button>
+          ))}
+        </div>
+        <div className="pipeline-code-summary">
+          <p>{activeSnippet.summary}</p>
+          <div className="pipeline-code-actions">
+            {activeSnippet.repoUrl && <a href={activeSnippet.repoUrl} target="_blank" rel="noreferrer">Repository ↗</a>}
+            <button type="button" onClick={copyCode}>{copyStatus}</button>
+            <button type="button" aria-expanded={isExpanded} onClick={() => setIsExpanded((expanded) => !expanded)}>
+              {isExpanded ? 'Collapse' : 'Expand'}
+            </button>
+          </div>
+        </div>
+        <div
+          id="pipeline-code-content"
+          className={`pipeline-code-content${isExpanded ? ' is-expanded' : ''}`}
+          role="tabpanel"
+          aria-labelledby={`snippet-tab-${activeIndex}`}
+        >
+          <pre><code>{activeSnippet.code}</code></pre>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function ProjectDetailPage({ project }) {
   const [lightboxIndex, setLightboxIndex] = useState(null)
   const publishedProjects = projectCatalog.filter((item) => item.published)
@@ -103,8 +174,16 @@ export default function ProjectDetailPage({ project }) {
   const nextProject = publishedProjects.length > 1
     ? publishedProjects[(currentProjectIndex + 1) % publishedProjects.length]
     : null
-  const remainingMedia = groupRemainingMedia(mediaItems.slice(1))
+  const hasLeadingVideoPair = mediaItems.length > 1 && mediaItems[0].type === 'video' && mediaItems[1].type === 'video'
+  const heroMedia = mediaItems.slice(0, hasLeadingVideoPair ? 2 : 1)
+  const remainingMedia = groupRemainingMedia(mediaItems.slice(heroMedia.length), heroMedia.length)
+  const standaloneMedia = remainingMedia.length === 1 && remainingMedia[0].type === 'media' ? remainingMedia[0].item : null
+  const mediaSectionTitle = standaloneMedia?.sectionTitle || 'Breakdown'
+  const mediaSectionLabel = standaloneMedia?.sectionLabel || 'PROJECT MEDIA'
+  const mediaSectionNote = standaloneMedia?.sectionNote || 'Finals, breakdowns & process'
   const credits = Array.isArray(project.credits) ? project.credits : []
+  const projectLinks = Array.isArray(project.links) ? project.links : []
+  const codeSnippets = Array.isArray(project.codeSnippets) ? project.codeSnippets : []
 
   return (
     <>
@@ -117,8 +196,26 @@ export default function ProjectDetailPage({ project }) {
         </div>
         <h1>{project.title}</h1>
         <p className="project-meta"><span>{project.year}</span><span aria-hidden="true">•</span><span>{project.category}</span><span aria-hidden="true">•</span><span>{project.role}</span></p>
+        {projectLinks.length > 0 && (
+          <nav className="project-actions" aria-label="Project links">
+            {projectLinks.map((link) => link.url ? (
+              <a className="project-action" href={link.url} key={link.label} target="_blank" rel="noreferrer">{link.label} <span aria-hidden="true">↗</span></a>
+            ) : (
+              <span className="project-action is-placeholder" key={link.label} aria-disabled="true" title="Project URL to be added">{link.label} <span aria-hidden="true">↗</span></span>
+            ))}
+          </nav>
+        )}
 
-        {mediaItems[0] && (
+        {hasLeadingVideoPair ? (
+          <div className="project-media-hero-pair" aria-label="Featured project breakdown videos">
+            {heroMedia.map((item, index) => (
+              <figure className="project-media-frame project-media-hero project-media-video" key={`${item.type}-${item.src}`}>
+                <MediaContent item={item} />
+                {item.caption && <figcaption><span className="media-index">{String(index + 1).padStart(2, '0')}</span><span>{item.caption}</span></figcaption>}
+              </figure>
+            ))}
+          </div>
+        ) : mediaItems[0] && (
           <figure className={`project-media-frame project-media-hero${mediaItems[0].type === 'image' ? ' project-media-hero-still' : ''}`}>
             {mediaItems[0].type === 'image' ? (
               <StillImage item={mediaItems[0]} imageIndex={imageIndexByMediaIndex.get(0)} onInspect={setLightboxIndex} hero />
@@ -141,11 +238,13 @@ export default function ProjectDetailPage({ project }) {
           </section>
         </div>
 
+        {codeSnippets.length > 0 && <PipelineCodeViewer snippets={codeSnippets} />}
+
         {remainingMedia.length > 0 && (
           <section aria-labelledby="media-heading" className="project-media-section">
             <div className="media-heading">
-              <div><p className="section-number">PROJECT MEDIA</p><h2 id="media-heading">Breakdown</h2></div>
-              <p className="media-heading-note">Finals, breakdowns &amp; process</p>
+              <div><p className="section-number">{mediaSectionLabel}</p><h2 id="media-heading">{mediaSectionTitle}</h2></div>
+              <p className="media-heading-note">{mediaSectionNote}</p>
             </div>
             <div className="media-feed">
               {remainingMedia.map((group, groupIndex) => group.type === 'stills' ? (

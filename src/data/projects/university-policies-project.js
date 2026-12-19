@@ -1,7 +1,7 @@
 export default {
   slug: 'university-policies-for-the-win',
   title: 'University Policies For the Win',
-  year: '2025',
+  year: '2024',
   type: 'Training Videos',
   category: '2D Animation / Motion Graphics',
   role: 'Sole Animator',

@@ -1,7 +1,7 @@
 export default {
   slug: 'flag-cloth-simulation',
   title: 'Flag Cloth Simulation',
-  year: '2026',
+  year: '2025',
   type: 'VFX / TD',
   category: 'Houdini FX',
   role: 'FX Artist',

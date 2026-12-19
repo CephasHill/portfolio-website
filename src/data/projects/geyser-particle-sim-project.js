@@ -1,7 +1,7 @@
 export default {
   slug: 'geyser-particle-simulation',
   title: 'Geyser Particle Simulation',
-  year: '2026',
+  year: '2025',
   type: 'VFX / TD',
   category: 'Houdini FX',
   role: 'FX Artist',

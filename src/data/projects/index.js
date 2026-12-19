@@ -1,4 +1,5 @@
 import porscheVfxProject from './porsche-vfx-project'
+import studioCSpidermanVfxProject from './studio-c-spiderman-vfx-project'
 import cs455RayTracerProject from './cs455-ray-tracer-project'
 import mayaPythonTrainGeneratorProject from './maya-python-train-generator-project'
 import dailyPsalmsProject from './daily-psalms-project'
@@ -20,6 +21,7 @@ import todoUnpublishedProject from './todo-unpublished-project'
 
 export const projects = [
     porscheVfxProject,
+    studioCSpidermanVfxProject,
     cs455RayTracerProject,
     mayaPythonTrainGeneratorProject,
     dailyPsalmsProject,

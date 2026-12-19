@@ -11,10 +11,10 @@ Example:
 The deployment target is fixed to:
   /srv/portfolio
 
-Configure Nginx to use this document root:
+Configure Caddy to use this document root:
   /srv/portfolio/public
 
-This script builds and uploads the site. It does not configure DNS, Nginx, or HTTPS.
+This script builds and uploads the site. It does not configure DNS, Caddy, or HTTPS.
 USAGE
 }
 
@@ -49,6 +49,13 @@ if [[ ! "$HOST" =~ ^[A-Za-z0-9][A-Za-z0-9.-]*$ ]]; then
 fi
 
 CALLER_DIR="$(pwd)"
+if [[ "$KEY" =~ ^[A-Za-z]:[\\/] ]]; then
+  if command -v cygpath >/dev/null 2>&1; then
+    KEY="$(cygpath -u "$KEY")"
+  elif command -v wslpath >/dev/null 2>&1; then
+    KEY="$(wslpath -u "$KEY")"
+  fi
+fi
 if [[ "$KEY" != /* ]]; then
   KEY="$CALLER_DIR/$KEY"
 fi
@@ -57,7 +64,7 @@ if [[ ! -f "$KEY" ]]; then
   exit 2
 fi
 
-for command_name in npm ssh scp; do
+for command_name in npm ssh tar; do
   if ! command -v "$command_name" >/dev/null 2>&1; then
     printf 'Required command not found: %s\n' "$command_name" >&2
     exit 2
@@ -94,30 +101,24 @@ printf '\n----> Prepare a new release on %s\n' "$HOST"
 ssh "${SSH_KEY_ARGS[@]}" "$SSH_TARGET" "mkdir -p '$REMOTE_RELEASE'"
 
 printf '\n----> Upload the built site\n'
-while IFS= read -r -d '' local_file; do
-  relative_file="${local_file#dist/}"
-  remote_directory="$REMOTE_RELEASE/$(dirname "$relative_file")"
-
-  ssh "${SSH_KEY_ARGS[@]}" "$SSH_TARGET" "mkdir -p '$remote_directory'" </dev/null
-
-  uploaded=0
-  for attempt in 1 2 3; do
-    printf 'Uploading %s (attempt %s/3)\n' "$relative_file" "$attempt"
-    if scp "${SSH_KEY_ARGS[@]}" "$local_file" "$SSH_TARGET:$REMOTE_RELEASE/$relative_file"; then
-      uploaded=1
-      break
-    fi
-    if [[ "$attempt" -lt 3 ]]; then
-      printf 'Upload interrupted; retrying %s.\n' "$relative_file" >&2
-      sleep 2
-    fi
-  done
-
-  if [[ "$uploaded" -ne 1 ]]; then
-    printf 'Failed to upload %s after 3 attempts.\n' "$relative_file" >&2
-    exit 1
+uploaded=0
+for attempt in 1 2 3; do
+  printf 'Uploading compressed build archive (attempt %s/3)\n' "$attempt"
+  if tar -czf - -C dist . | ssh "${SSH_KEY_ARGS[@]}" "$SSH_TARGET" "find '$REMOTE_RELEASE' -mindepth 1 -delete && tar -xzf - -C '$REMOTE_RELEASE'"; then
+    uploaded=1
+    break
   fi
-done < <(find dist -type f -print0)
+  if [[ "$attempt" -lt 3 ]]; then
+    printf 'Upload interrupted; retrying in 2s.\n' >&2
+    sleep 2
+  fi
+done
+
+if [[ "$uploaded" -ne 1 ]]; then
+  printf 'Failed to upload build after 3 attempts; cleaning up partial release.\n' >&2
+  ssh "${SSH_KEY_ARGS[@]}" "$SSH_TARGET" "rm -rf -- '$REMOTE_RELEASE'" || true
+  exit 1
+fi
 
 printf '\n----> Activate the new release\n'
 ssh "${SSH_KEY_ARGS[@]}" "$SSH_TARGET" bash -s -- "$REMOTE_SERVICE_ROOT" "$RELEASE_ID" <<'REMOTE_SCRIPT'
@@ -142,9 +143,13 @@ fi
 ln -sfn "$release_dir" "$next_link"
 mv -Tf "$next_link" "$public_link"
 printf 'Now serving release %s\n' "$release_id"
+
+# Keep the 5 most recent releases and prune older ones
+cd "$service_root/releases"
+ls -1t | tail -n +6 | xargs -r rm -rf --
 REMOTE_SCRIPT
 
 printf '\n----> Deployment complete\n'
 printf 'Caddy document root: %s/public\n' "$REMOTE_SERVICE_ROOT"
-printf 'Older releases are kept under %s/releases for rollback.\n' "$REMOTE_SERVICE_ROOT"
+printf 'Keeping the 5 most recent releases under %s/releases for rollback.\n' "$REMOTE_SERVICE_ROOT"
 printf 'Local dist/ was left in place.\n'

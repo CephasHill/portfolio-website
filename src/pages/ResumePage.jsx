@@ -33,9 +33,9 @@ export default function ResumePage() {
               <div className="resume-entry">
                 <div className="resume-entry-heading"><h3>Visual Effects Artist <span>/ BYUtv</span></h3><p>02/2026 – Present</p></div>
                 <ul>
-                  <li>Automated studio workflows with Python scripts that batch-publish Nuke scripts to Deadline, consolidate renders into a unified Premiere QC folder, standardize shot scripts, and streamline the over-scan pipeline between Nuke and Blender.</li>
-                  <li>Managed tracking and pipeline efficiency for two 100+ shot Studio C sketches, upgrading the master VFX sheet with automated progress tracking and QC workflows used by 10+ employees.</li>
-                  <li>Executed 75+ Nuke composites and led Blender 3D integration across broadcast episodes, building custom rigs, tracking footage, and rendering multi-pass AOVs.</li>
+                  <li>Automated studio workflows with Python: batch-published Nuke scripts to Deadline, consolidated renders for Premiere QC, standardized shot scripts, and streamlined the Nuke/Blender overscan pipeline.</li>
+                  <li>Managed tracking and pipeline efficiency for two 100+ shot Studio C Season 23 sketches, including <a className="text-link" href="/projects/studio-c-spiderman-vfx">Spider-Man</a>; upgraded the master VFX sheet with automated progress tracking and QC workflows for 10+ employees.</li>
+                  <li>Completed 75+ Nuke composites and led Blender 3D integration across <a className="text-link" href="/projects/studio-c-spiderman-vfx">Spider-Man</a> and Pokémon sketches and <a className="text-link" href="/projects/what-it-takes-documentary">What It Takes</a>. Built the custom foot-driven glider rig and earned my first IMDb credit.</li>
                 </ul>
               </div>
               <div className="resume-entry">
@@ -46,9 +46,10 @@ export default function ResumePage() {
                 </ul>
               </div>
               <div className="resume-entry">
-                <div className="resume-entry-heading"><h3>On-Set SPFX/VFX Intern <span>/ The Chosen</span></h3><p>06/2026</p></div>
+                <div className="resume-entry-heading"><h3>On-Set SPFX/VFX Intern <span>/ The Chosen</span></h3><p>06/2026 · Goshen, UT</p></div>
                 <ul>
-                  <li>Assisted the Kutcher Spectrum FX crew with atmospheric smoke, dust, fire, and weather effects, plus HDRI capture, camera tracking, and green screen deployment for post-production.</li>
+                  <li>Worked 12-hour shoot days with the Kutcher Spectrum FX crew on practical in-camera atmospheric smoke, dust, fire, and weather effects.</li>
+                  <li>Gained on-set VFX supervision experience with HDRI capture, camera tracking, and green screen deployment for post-production.</li>
                 </ul>
               </div>
             </section>
@@ -58,20 +59,28 @@ export default function ResumePage() {
               <h2 id="projects-heading">Built and shipped</h2>
               <div className="resume-projects">
                 <article>
-                  <div className="resume-entry-heading"><h3>NT Connect <span>/ React web application</span></h3><p>09/2026 – Present</p></div>
-                  <p>Developing a responsive reading application in React and Vite deployed on AWS EC2 with HTTPS, React Router, state management, and custom USJ/web parsers.</p>
+                  <div className="resume-entry-heading"><h3><a className="text-link" href="/projects/cs455-ray-tracer">C++ Ray Tracer</a> <span>/ Graphics Programming</span></h3><p>02/2026 – 04/2026</p></div>
+                  <p>Built a custom 3D ray tracer from scratch in C++, implementing lighting, material properties, and geometry intersection.</p>
                 </article>
                 <article>
-                  <div className="resume-entry-heading"><h3><a className="text-link" href="/projects/daily-psalms">Daily Psalms App</a> <span>/ Android application</span></h3><p>07/2026 – Present</p></div>
-                  <p>Architected an offline Kotlin and Jetpack Compose app with Python scraping scripts and a local JSON datastore for fast text and lexicon retrieval.</p>
+                  <div className="resume-entry-heading"><h3><a className="text-link" href="/projects/daily-psalms-app">Daily Psalms App</a> <span>/ Android Application</span></h3><p>07/2026 – Present</p></div>
+                  <p>Built an offline Kotlin and Jetpack Compose app with Python scraping/parsing scripts that compile public-domain texts and lexicons into a local JSON datastore.</p>
                 </article>
                 <article>
-                  <div className="resume-entry-heading"><h3><a className="text-link" href="/projects/maya-python-train-generator">Maya Python Train Generator</a></h3><p>01/2025 – 02/2025</p></div>
-                  <p>Engineered a Maya Python tool with a custom UI and parameter controls to procedurally generate customizable 3D train assets.</p>
+                  <div className="resume-entry-heading"><h3><a className="text-link" href="/projects/maya-python-train-generator">Maya Python Train Generator</a> <span>/ Procedural Pipeline Tool</span></h3><p>01/2025 – 02/2025</p></div>
+                  <p>Created a Python tool using Maya cmds/API and a custom UI to procedurally generate customizable 3D train assets.</p>
                 </article>
                 <article>
-                  <div className="resume-entry-heading"><h3>Honey Business <span>/ FX Artist</span></h3><p>12/2025 – 04/2026</p></div>
-                  <p>Developed procedural impact dust systems and Vellum grass simulations for character interactions within a Houdini production pipeline.</p>
+                  <div className="resume-entry-heading"><h3>Honey Business <span>/ FX Artist (BYU Capstone)</span></h3><p>12/2025 – 04/2026</p></div>
+                  <p>Developed procedural impact dust systems and Vellum grass character-interaction simulations in a multi-artist Houdini pipeline.</p>
+                </article>
+                <article>
+                  <div className="resume-entry-heading"><h3><a className="text-link" href="/">Interactive VFX/TD Portfolio</a> <span>/ React &amp; Vite Web App</span></h3><p>10/2026 – Present</p></div>
+                  <p>Designed and engineered this React 19, Vite 8, and vanilla CSS portfolio with an interactive Nuke-style SVG node graph, real-time Bezier routing, custom media lightbox, and automated AWS deployment.</p>
+                </article>
+                <article>
+                  <div className="resume-entry-heading"><h3>NT Connect <span>/ React Web Application</span></h3><p>09/2026 – Present</p></div>
+                  <p>Built a responsive single-page reading app in React and Vite on AWS EC2 with HTTPS, React Router, state management, and custom .usj/web parsers.</p>
                 </article>
               </div>
             </section>
@@ -82,8 +91,8 @@ export default function ResumePage() {
               <p className="section-number">TECHNICAL SKILLS</p>
               <h2 id="skills-heading">Toolkit</h2>
               <dl className="resume-skills">
-                <div><dt>Programming &amp; data</dt><dd><ul className="resume-skill-chips">{'Python, C++, C, Java, Kotlin, JavaScript, SQL, HTML/CSS, VBA, Bash/Linux, Git'.split(', ').map((skill) => <li key={skill}>{skill}</li>)}</ul></dd></div>
-                <div><dt>Web &amp; frameworks</dt><dd><ul className="resume-skill-chips">{'React, Vite, REST APIs, MySQL, JUnit, AWS EC2, Jetpack Compose, Android SDK'.split(', ').map((skill) => <li key={skill}>{skill}</li>)}</ul></dd></div>
+                <div><dt>Programming &amp; data</dt><dd><ul className="resume-skill-chips">{'Python, C++, C, Java, Kotlin, JavaScript, SQL, HTML/CSS, VBA, Bash/Linux, Git, OpenGL, macOS'.split(', ').map((skill) => <li key={skill}>{skill}</li>)}</ul></dd></div>
+                <div><dt>Web &amp; frameworks</dt><dd><ul className="resume-skill-chips">{'React, Vite, REST APIs, MySQL, JUnit, AWS EC2, Jetpack Compose, Android SDK, GitHub Copilot'.split(', ').map((skill) => <li key={skill}>{skill}</li>)}</ul></dd></div>
                 <div><dt>Pipeline &amp; VFX</dt><dd><ul className="resume-skill-chips">{'Houdini, Nuke, Maya, Blender, Unreal Engine 5, Deadline, Substance Painter, Premiere Pro, After Effects'.split(', ').map((skill) => <li key={skill}>{skill}</li>)}</ul></dd></div>
               </dl>
             </section>
@@ -92,7 +101,7 @@ export default function ResumePage() {
               <p className="section-number">EDUCATION</p>
               <h2 id="education-heading">Brigham Young University</h2>
               <p className="resume-meta">Bachelor of Science, Computer Science: Animation and Games<br />Minor: Ancient Near Eastern Studies<br />09/2023 – 04/2028 · Provo, UT</p>
-              <p className="resume-note">Relevant coursework includes advanced software construction, web programming, data structures, computer graphics, real-time techniques, 3D visual effects, scripting for animation, and technical art.</p>
+              <p className="resume-note">Relevant coursework includes algorithm design and analysis, computer systems, advanced software construction, web programming, data structures, computer graphics, real-time techniques, 3D visual effects, scripting for animation, and technical art.</p>
             </section>
           </aside>
         </div>

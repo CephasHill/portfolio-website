@@ -1,7 +1,7 @@
 export default {
   slug: 'rocket-crash-pyro-fx',
   title: 'Rocket Crash Pyro FX',
-  year: '2026',
+  year: '2025',
   type: 'VFX / TD',
   category: 'Houdini FX',
   role: 'FX Artist',

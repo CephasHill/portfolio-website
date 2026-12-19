@@ -1,7 +1,7 @@
 export default {
   slug: 'iacuc-student-training',
   title: 'IACUC Student Training',
-  year: '2025',
+  year: '2024',
   type: 'Training Videos',
   category: '2D Animation / Character Design',
   role: 'Director / Sole Animator / Producer',

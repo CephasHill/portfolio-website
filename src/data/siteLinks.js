@@ -1,5 +1,5 @@
 export const siteLinks = {
-  resumeUrl: '',
+  resumeUrl: 'https://portfolio.peterhill.click/resume',
   reelUrl: 'https://youtu.be/I_KEfc8GeYQ',
   contactEmail: 'p.hill.businesses@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/peter--hill/',
